@@ -1,0 +1,30 @@
+# Gradle & Loom
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Minecraft runtime
+run/
+logs/
+crash-reports/
+*.db
+*.db-wal
+*.db-shm
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+bin/
+out/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

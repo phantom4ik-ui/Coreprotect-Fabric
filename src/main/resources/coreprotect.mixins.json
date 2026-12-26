@@ -1,0 +1,30 @@
+{
+	"required": true,
+	"package": "net.coreprotect.fabric.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"CompoundContainerAccessor",
+		"BlockItemMixin",
+		"BucketItemMixin",
+		"ServerExplosionMixin",
+		"AbstractContainerMenuMixin",
+		"HopperBlockEntityMixin",
+		"SignBlockEntityMixin",
+		"FireBlockMixin",
+		"FallingBlockMixin",
+		"PistonBaseBlockMixin",
+		"FlowingFluidMixin",
+		"LeavesBlockMixin",
+		"ServerGamePacketListenerMixin",
+		"ServerPlayerDropMixin",
+		"ItemEntityPickupMixin",
+		"ItemFrameMixin",
+		"ArmorStandMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

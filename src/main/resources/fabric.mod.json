@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "coreprotect",
+	"version": "${version}",
+	"name": "CoreProtect Fabric",
+	"description": "High-performance block, container, entity, sign, chat, command, and session logging with inspection, preview, rollback, and restore natively built for Fabric 26.3.",
+	"authors": [
+		"phantom4ik-ui"
+	],
+	"contact": {
+		"homepage": "https://github.com/phantom4ik-ui/Coreprotect-Fabric",
+		"sources": "https://github.com/phantom4ik-ui/Coreprotect-Fabric",
+		"issues": "https://github.com/phantom4ik-ui/Coreprotect-Fabric/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.coreprotect.fabric.CoreProtectFabric"
+		]
+	},
+	"mixins": [
+		"coreprotect.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

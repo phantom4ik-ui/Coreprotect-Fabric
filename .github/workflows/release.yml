@@ -1,0 +1,65 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build and test with Gradle
+        run: ./gradlew build --no-daemon --console=plain
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CoreProtect-Fabric-JARs
+          path: build/libs/*.jar
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "CoreProtect Fabric ${{ github.ref_name }}"
+          generate_release_notes: false
+          body: |
+            ## 🛡️ CoreProtect Fabric `${{ github.ref_name }}`
+
+            Максимальный нативный серверный мод-логгер в стиле CoreProtect для **Minecraft 26.3 (Fabric)**!
+
+            ### 📦 Требования
+            - **Minecraft:** `26.3`
+            - **Fabric Loader:** `>= 0.20.1`
+            - **Fabric API:** `0.170.0+26.3`+
+            - **Java:** `25+`
+
+            ### ✨ Что включено
+            - 🧱 Полное логирование блоков, взрывов, огня, жидкостей, поршней, гравитации, листвы с сохранением `BlockState` и `BlockEntity` NBT
+            - 📦 Контейнеры (включая двойные сундуки и модовые) и воронки `#hopper` с полным сохранением `DataComponents`
+            - ⚔️ Логирование убийств мобов/жителей/питомцев с воскрешением при откате, таблички, рамки, стойки, чат, команды, сессии, дроп/подбор предметов
+            - 👁️ Визуальный предпросмотр `#preview` (`/co apply` / `/co cancel`) и мгновенный `/co undo`
+            - 🚀 Встроенный **SQLite WAL** (уже внутри JAR), асинхронная очередь, тиковый движок откатов без лагов
+            - 🇷🇺 Русская и английская локализация, поддержка **LuckPerms**
+
+            ### 📥 Установка
+            Положите `CoreProtect-Fabric-25.0+26.3.jar` в папку `mods/` вместе с **Fabric API**.
+          files: |
+            build/libs/CoreProtect-Fabric-*.jar
